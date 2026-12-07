@@ -70,6 +70,11 @@ $unreadContact = (int)$db->query("SELECT COUNT(*) FROM contact_messages WHERE is
     <a class="nav-link <?= $active_page==='settings'?'active':'' ?>" href="<?= BASE_URL ?>/admin/settings.php">
       <i class="bi bi-gear"></i> Settings
     </a>
+
+    <a class="nav-link <?= $active_page==='profile'?'active':'' ?>" href="<?= BASE_URL ?>/admin/profile.php">
+  <i class="bi bi-person-circle"></i> My Profile
+</a>
+
     <a class="nav-link <?= $active_page==='backup'?'active':'' ?>" href="<?= BASE_URL ?>/admin/backup.php">
   <i class="bi bi-hdd-stack"></i> Backups
 </a>

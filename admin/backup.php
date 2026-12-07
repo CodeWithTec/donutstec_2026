@@ -93,7 +93,7 @@ if (is_dir($backupDir)) {
 }
 
 $page_title  = 'Backups';
-$active_page = '';
+$active_page = 'backup';
 include __DIR__ . '/includes/admin_header.php';
 ?>
 

@@ -30,12 +30,18 @@ include __DIR__ . '/../includes/header.php';
 
     <div class="row g-4">
       <?php foreach ($items as $p): ?>
-        <div class="col-md-6 col-lg-4" data-portfolio-category="<?= e($p['category']) ?>">
-          <div class="card card-dtc h-100">
-            <div style="height:200px; background: linear-gradient(135deg,#1E90FF,#0000FF); border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
-              <i class="bi bi-window" style="font-size:5rem; color:rgba(255,255,255,0.85);"></i>
-            </div>
-            <div class="card-body">
+       <div class="col-md-6 col-lg-4" data-portfolio-category="<?= e($p['category']) ?>">
+  <div class="card card-dtc h-100">
+    <?php if (!empty($p['image']) && file_exists(UPLOAD_DIR . $p['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($p['image']) ?>"
+           alt="<?= e($p['title']) ?>"
+           style="height:200px; width:100%; object-fit:cover; border-radius:12px 12px 0 0;">
+    <?php else: ?>
+      <div style="height:200px; background: linear-gradient(135deg,#1E90FF,#0000FF); border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
+        <i class="bi bi-window" style="font-size:5rem; color:rgba(255,255,255,0.85);"></i>
+      </div>
+    <?php endif; ?>
+    <div class="card-body">
               <span class="badge badge-dtc-sky mb-2"><?= e($p['category']) ?></span>
               <h5 class="fw-bold text-dtc-night"><?= e($p['title']) ?></h5>
               <p class="text-muted small mb-3"><?= e($p['description']) ?></p>

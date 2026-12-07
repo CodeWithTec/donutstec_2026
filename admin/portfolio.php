@@ -63,7 +63,16 @@ include __DIR__.'/includes/admin_header.php';
           <div class="mb-2"><label class="form-label small fw-semibold">Category</label><input name="category" class="form-control form-control-sm" value="<?= e($edit['category']??'') ?>"></div>
           <div class="mb-2"><label class="form-label small fw-semibold">Description</label><textarea name="description" class="form-control form-control-sm" rows="2"><?= e($edit['description']??'') ?></textarea></div>
           <div class="mb-2"><label class="form-label small fw-semibold">Project URL</label><input name="project_url" class="form-control form-control-sm" value="<?= e($edit['project_url']??'') ?>"></div>
-          <div class="mb-2"><label class="form-label small fw-semibold">Image</label><input type="file" name="image" class="form-control form-control-sm"></div>
+<div class="mb-2">
+  <label class="form-label small fw-semibold">Image</label>
+  <?php if ($edit && !empty($edit['image']) && file_exists(UPLOAD_DIR . $edit['image'])): ?>
+    <div class="mb-1">
+      <img src="<?= UPLOAD_URL . e($edit['image']) ?>" alt="Current" style="max-width:100%; height:120px; object-fit:cover; border-radius:6px; border:1px solid #E9ECF5;">
+      <div class="small text-muted mt-1">Current image — upload a new one to replace</div>
+    </div>
+  <?php endif; ?>
+  <input type="file" name="image" class="form-control form-control-sm" accept="image/*">
+</div>
           <div class="row g-2 mb-2">
             <div class="col-6"><input name="sort_order" type="number" class="form-control form-control-sm" placeholder="Order" value="<?= e($edit['sort_order']??0) ?>"></div>
             <div class="col-6 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_featured" id="feat" <?= !empty($edit['is_featured'])?'checked':'' ?>><label class="form-check-label small" for="feat">Featured</label></div></div>
@@ -79,12 +88,19 @@ include __DIR__.'/includes/admin_header.php';
       <div class="card-body p-0">
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
-            <thead class="small text-muted" style="background:#F8F9FC;"><tr><th>Title</th><th>Category</th><th>Featured</th><th>Order</th><th></th></tr></thead>
+            <thead class="small text-muted" style="background:#F8F9FC;"><tr><th>Image</th><th>Title</th><th>Category</th><th>Featured</th><th>Order</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($items as $it): ?>
               <tr>
-                <td class="small fw-semibold"><?= e($it['title']) ?></td>
-                <td class="small"><?= e($it['category']) ?></td>
+  <td>
+    <?php if (!empty($it['image']) && file_exists(UPLOAD_DIR . $it['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($it['image']) ?>" alt="" style="width:60px; height:40px; object-fit:cover; border-radius:4px;">
+    <?php else: ?>
+      <span class="text-muted small"><i class="bi bi-image"></i> none</span>
+    <?php endif; ?>
+  </td>
+  <td class="small fw-semibold"><?= e($it['title']) ?></td>
+  <td class="small"><?= e($it['category']) ?></td>
                 <td><?= $it['is_featured']?'<span class="badge bg-success">Yes</span>':'<span class="badge bg-secondary">No</span>' ?></td>
                 <td class="small"><?= $it['sort_order'] ?></td>
                 <td>

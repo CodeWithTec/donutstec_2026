@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'disable
 }
 
 $page_title = 'Two-Factor Authentication';
-$active_page = '';
+$active_page = '2fa';
 include __DIR__ . '/includes/admin_header.php';
 ?>
 

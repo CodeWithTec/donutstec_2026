@@ -119,14 +119,23 @@ $unreadContact = (int)$db->query("SELECT COUNT(*) FROM contact_messages WHERE is
 </div>
         <div class="dropdown">
           <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
-            <span class="avatar-badge me-2" style="background:var(--dtc-night);"><?= strtoupper(substr($me['full_name'],0,1)) ?></span>
+<?php if (!empty($me['avatar']) && file_exists(UPLOAD_DIR . $me['avatar'])): ?>
+  <img src="<?= UPLOAD_URL . e($me['avatar']) ?>?v=<?= filemtime(UPLOAD_DIR . $me['avatar']) ?>"
+       alt="<?= e($me['full_name']) ?>"
+       class="rounded-circle me-2"
+       style="width:38px;height:38px;object-fit:cover;border:2px solid #E9ECF5;">
+<?php else: ?>
+  <span class="avatar-badge me-2" style="background:var(--dtc-night);"><?= strtoupper(substr($me['full_name'],0,1)) ?></span>
+<?php endif; ?>
             <span class="d-none d-md-inline text-dark small fw-semibold"><?= e($me['full_name']) ?></span>
           </a>
           <ul class="dropdown-menu dropdown-menu-end shadow">
-            <li><a class="dropdown-item" href="<?= BASE_URL ?>/admin/settings.php"><i class="bi bi-gear me-2"></i>Settings</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="<?= BASE_URL ?>/public/logout.php"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
-          </ul>
+  <li><a class="dropdown-item" href="<?= BASE_URL ?>/admin/profile.php"><i class="bi bi-person-circle me-2"></i>My Profile</a></li>
+  <li><a class="dropdown-item" href="<?= BASE_URL ?>/admin/2fa.php"><i class="bi bi-shield-lock me-2"></i>2FA Security</a></li>
+  <li><a class="dropdown-item" href="<?= BASE_URL ?>/admin/settings.php"><i class="bi bi-gear me-2"></i>Settings</a></li>
+  <li><hr class="dropdown-divider"></li>
+  <li><a class="dropdown-item text-danger" href="<?= BASE_URL ?>/public/logout.php"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+</ul>
         </div>
       </div>
     </div>

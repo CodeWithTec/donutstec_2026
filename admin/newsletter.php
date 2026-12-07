@@ -2,16 +2,16 @@
 require_once __DIR__.'/includes/guard.php';
 $db = Database::getConnection();
 
-if (isset($_GET['export'])) {
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename=newsletter_'.date('Ymd').'.csv');
-    $out = fopen('php://output','w');
-    fputcsv($out, ['Email','Subscribed At','Active']);
-    foreach ($db->query("SELECT * FROM newsletter ORDER BY subscribed_at DESC") as $r) {
-        fputcsv($out, [$r['email'], $r['subscribed_at'], $r['is_active']?'Yes':'No']);
-    }
-    fclose($out); exit;
-}
+// if (isset($_GET['export'])) {
+//     header('Content-Type: text/csv; charset=utf-8');
+//     header('Content-Disposition: attachment; filename=newsletter_'.date('Ymd').'.csv');
+//     $out = fopen('php://output','w');
+//     fputcsv($out, ['Email','Subscribed At','Active']);
+//     foreach ($db->query("SELECT * FROM newsletter ORDER BY subscribed_at DESC") as $r) {
+//         fputcsv($out, [$r['email'], $r['subscribed_at'], $r['is_active']?'Yes':'No']);
+//     }
+//     fclose($out); exit;
+// }
 
 if (isset($_GET['del'])) { $db->prepare("DELETE FROM newsletter WHERE id=?")->execute([(int)$_GET['del']]); set_flash('success','Removed.'); redirect(BASE_URL.'/admin/newsletter.php'); }
 
@@ -22,7 +22,9 @@ include __DIR__.'/includes/admin_header.php';
 
 <div class="d-flex justify-content-between mb-3">
   <h5 class="fw-bold text-dtc-night mb-0"><?= count($rows) ?> subscribers</h5>
-  <a href="?export=1" class="btn btn-sm btn-dtc-primary"><i class="bi bi-download me-1"></i> Export CSV</a>
+<a href="<?= BASE_URL ?>/admin/export_newsletter.php" class="btn btn-sm btn-dtc-primary">
+  <i class="bi bi-download me-1"></i> Export CSV
+</a>
 </div>
 
 <div class="card card-dtc">

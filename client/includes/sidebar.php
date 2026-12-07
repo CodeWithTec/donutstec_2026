@@ -1,6 +1,8 @@
 <?php $active_page = $active_page ?? ''; ?>
 <aside class="client-sidebar">
-  <a href="<?= BASE_URL ?>/client/dashboard.php" class="brand">Donuts<span>Tec</span></a>
+  <!-- add a brand img -->
+  <a href="<?= BASE_URL ?>/client/dashboard.php" class="brand">
+    <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="" width="40px" height="40px">  Donuts<span>Tec</span></a>
   <nav class="nav flex-column py-2">
     <a class="nav-link <?= $active_page==='dashboard'?'active':'' ?>" href="<?= BASE_URL ?>/client/dashboard.php">
       <i class="bi bi-speedometer2"></i> Dashboard

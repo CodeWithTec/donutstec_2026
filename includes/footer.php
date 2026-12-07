@@ -14,6 +14,7 @@
           <a href="#" class="me-3 fs-5"><i class="bi bi-twitter-x"></i></a>
           <a href="#" class="me-3 fs-5"><i class="bi bi-linkedin"></i></a>
           <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="<?= '$social_media_youtube' ?>" class="ms-3 fs-5"><i class="bi bi-youtube"></i></a>
         </div>
       </div>
       <div class="col-lg-2 col-md-4">

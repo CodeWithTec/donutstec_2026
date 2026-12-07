@@ -17,7 +17,7 @@ $rows = $db->query("
 ")->fetchAll();
 
 $page_title = 'Project Feedback';
-$active_page = '';
+$active_page = 'feedback';
 include __DIR__ . '/includes/admin_header.php';
 ?>
 

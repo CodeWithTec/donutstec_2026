@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     verify_csrf();
     $allowed = [
     'site_name','site_tagline','site_email','site_phone','site_address',
-    'facebook_url','twitter_url','linkedin_url','instagram_url',
+    'facebook_url','twitter_url','linkedin_url','instagram_url', 'youtube_url',
     'hero_heading','hero_subtext','about_story',
     'seo_title','seo_description','seo_keywords','seo_og_image','analytics_id',
 ];
@@ -48,7 +48,7 @@ include __DIR__.'/includes/admin_header.php';
       <div class="card card-dtc">
         <div class="card-body">
           <h5 class="fw-bold text-dtc-night mb-3">Social Links</h5>
-          <?php foreach (['facebook_url'=>'Facebook','twitter_url'=>'Twitter/X','linkedin_url'=>'LinkedIn','instagram_url'=>'Instagram'] as $k=>$v): ?>
+          <?php foreach (['facebook_url'=>'Facebook','twitter_url'=>'Twitter/X','linkedin_url'=>'LinkedIn','instagram_url'=>'Instagram', 'youtube_url'=>'YouTube'] as $k=>$v): ?>
             <div class="mb-2"><label class="form-label small fw-semibold"><?= $v ?></label><input name="<?= $k ?>" class="form-control form-control-sm" value="<?= e($s[$k]??'') ?>"></div>
           <?php endforeach; ?>
         </div>

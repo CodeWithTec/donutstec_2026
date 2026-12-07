@@ -1,4 +1,15 @@
 <?php
+// if (php_sapi_name() !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'password_reset.php') {
+//     http_response_code(403);
+//     exit('403 Forbidden');
+// }
+
+// Allow users to access the password reset system
+if (php_sapi_name() !== 'cli') {
+    // Browser access is allowed
+}
+
+// ... rest of config
 /**
  * Password reset logic: request + validate + consume.
  */
@@ -12,7 +23,7 @@ if (($_GET['action'] ?? '') === 'request' && $_SERVER['REQUEST_METHOD'] === 'POS
 
     if (!$email) {
         set_flash('danger', 'Please enter a valid email.');
-        redirect(BASE_URL . '/public/forgot-password.php');
+        redirect(BASE_URL . '/public/forget-password.php');
     }
 
     $db = Database::getConnection();
@@ -46,7 +57,7 @@ if (($_GET['action'] ?? '') === 'request' && $_SERVER['REQUEST_METHOD'] === 'POS
     }
 
     set_flash('success', 'If that email exists in our system, a reset link has been sent. Check your inbox (and spam).');
-    redirect(BASE_URL . '/public/forgot-password.php');
+    redirect(BASE_URL . '/public/forget-password.php');
 }
 
 /* ---------- CONSUME RESET (submit new password) ---------- */
@@ -76,7 +87,7 @@ if (($_GET['action'] ?? '') === 'reset' && $_SERVER['REQUEST_METHOD'] === 'POST'
 
     if (!$reset) {
         set_flash('danger', 'This reset link is invalid or has expired.');
-        redirect(BASE_URL . '/public/forgot-password.php');
+        redirect(BASE_URL . '/public/forget-password.php');
     }
 
     /* Update password */
@@ -88,3 +99,4 @@ if (($_GET['action'] ?? '') === 'reset' && $_SERVER['REQUEST_METHOD'] === 'POST'
     set_flash('success', 'Password updated! You can now log in.');
     redirect(BASE_URL . '/public/login.php');
 }
+

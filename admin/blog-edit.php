@@ -19,14 +19,41 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     if (!$slug) $slug = strtolower(trim(preg_replace('/[^a-z0-9]+/i','-',$title), '-'));
 
     $image = $post['image'] ?? null;
-    if (!empty($_FILES['image']['name'])) {
-        if (!is_dir(UPLOAD_DIR)) mkdir(UPLOAD_DIR,0755,true);
-        $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
-        if (in_array($ext,['jpg','jpeg','png','gif','webp'])) {
-            $stored = uniqid('bl_').'.'.$ext;
-            if (move_uploaded_file($_FILES['image']['tmp_name'], UPLOAD_DIR.$stored)) $image = $stored;
-        }
+
+/* Remove existing image */
+if (!empty($_POST['remove_image']) && !empty($image)) {
+    if (file_exists(UPLOAD_DIR . $image)) @unlink(UPLOAD_DIR . $image);
+    $image = null;
+}
+
+/* Upload new image */
+if (!empty($_FILES['image']['name'])) {
+    if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+        set_flash('danger', 'Upload error code: ' . $_FILES['image']['error']);
+        redirect(BASE_URL . '/admin/blog-edit.php?id=' . $id);
     }
+    if ($_FILES['image']['size'] > 4 * 1024 * 1024) {
+        set_flash('danger', 'Image too large (max 4 MB).');
+        redirect(BASE_URL . '/admin/blog-edit.php?id=' . $id);
+    }
+    if (!is_dir(UPLOAD_DIR)) mkdir(UPLOAD_DIR, 0755, true);
+    $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, ['jpg','jpeg','png','gif','webp'], true)) {
+        set_flash('danger', 'Image type not allowed (' . e($ext) . ').');
+        redirect(BASE_URL . '/admin/blog-edit.php?id=' . $id);
+    }
+    $stored = uniqid('bl_') . '.' . $ext;
+    if (move_uploaded_file($_FILES['image']['tmp_name'], UPLOAD_DIR . $stored)) {
+        /* Delete the old file if replacing */
+        if (!empty($post['image']) && file_exists(UPLOAD_DIR . $post['image'])) {
+            @unlink(UPLOAD_DIR . $post['image']);
+        }
+        $image = $stored;
+    } else {
+        set_flash('danger', 'Failed to save uploaded image.');
+        redirect(BASE_URL . '/admin/blog-edit.php?id=' . $id);
+    }
+}
 
     $publishedAt = ($status === 'published') ? ($post['published_at'] ?: date('Y-m-d H:i:s')) : null;
 
@@ -75,16 +102,24 @@ include __DIR__.'/includes/admin_header.php';
           <button class="btn btn-dtc-primary w-100 btn-sm">Save Post</button>
         </div>
       </div>
-      <div class="card card-dtc">
-        <div class="card-body">
-          <h6 class="fw-bold text-dtc-night">Featured Image</h6>
-          <?php if (!empty($post['image'])): ?>
-            <img src="<?= UPLOAD_URL.e($post['image']) ?>" class="img-fluid mb-2 rounded">
-          <?php endif; ?>
-          <input type="file" name="image" class="form-control form-control-sm">
-        </div>
+<div class="card card-dtc">
+  <div class="card-body">
+    <h6 class="fw-bold text-dtc-night mb-3">Featured Image</h6>
+    <?php if (!empty($post['image']) && file_exists(UPLOAD_DIR . $post['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($post['image']) ?>"
+           alt="Featured image"
+           class="img-fluid mb-2 rounded"
+           style="max-height:180px; object-fit:cover; width:100%;">
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" name="remove_image" id="removeImage">
+        <label class="form-check-label small text-danger" for="removeImage">Remove current image</label>
       </div>
-    </div>
+    <?php endif; ?>
+    <label class="form-label small text-muted">Upload / replace (jpg, png, webp · max 4MB)</label>
+    <input type="file" name="image" class="form-control form-control-sm" accept="image/*">
+  </div>
+</div>
+</div>
   </div>
 </form>
 

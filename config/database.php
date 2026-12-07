@@ -2,6 +2,7 @@
 /**
  * PDO Database Connection (Singleton)
  */
+
 require_once __DIR__ . '/config.php';
 
 class Database

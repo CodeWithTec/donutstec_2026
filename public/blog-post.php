@@ -47,6 +47,12 @@ include __DIR__ . '/../includes/header.php';
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8">
+        <?php if (!empty($post['image']) && file_exists(UPLOAD_DIR . $post['image'])): ?>
+          <img src="<?= UPLOAD_URL . e($post['image']) ?>"
+               alt="<?= e($post['title']) ?>"
+               class="w-100 rounded-3 shadow-sm mb-4"
+               style="max-height:420px; object-fit:cover;">
+        <?php endif; ?>
         <article class="bg-white p-4 p-md-5 rounded-3 shadow-sm" style="line-height:1.8;">
           <?= $post['content'] /* trusted admin HTML */ ?>
         </article>

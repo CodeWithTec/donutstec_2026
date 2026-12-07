@@ -1,4 +1,6 @@
 <?php
+
+// ... rest of config
 /**
  * DonutsTecLiberia — Global Configuration
  */

@@ -154,7 +154,14 @@ $active_page = $active_page ?? '';
 </div>
         <div class="dropdown">
           <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
-            <span class="avatar-badge me-2"><?= strtoupper(substr($me['full_name'],0,1)) ?></span>
+<?php if (!empty($me['avatar']) && file_exists(UPLOAD_DIR . $me['avatar'])): ?>
+  <img src="<?= UPLOAD_URL . e($me['avatar']) ?>?v=<?= filemtime(UPLOAD_DIR . $me['avatar']) ?>"
+       alt="<?= e($me['full_name']) ?>"
+       class="rounded-circle me-2"
+       style="width:38px;height:38px;object-fit:cover;border:2px solid #E9ECF5;">
+<?php else: ?>
+  <span class="avatar-badge me-2"><?= strtoupper(substr($me['full_name'],0,1)) ?></span>
+<?php endif; ?>
             <span class="d-none d-md-inline text-dark small fw-semibold"><?= e($me['full_name']) ?></span>
           </a>
           <ul class="dropdown-menu dropdown-menu-end shadow">

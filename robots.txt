@@ -4,8 +4,13 @@ Disallow: /admin/
 Disallow: /client/
 Disallow: /includes/
 Disallow: /config/
+Disallow: /.dtc-config/
 Disallow: /database/
+Disallow: /.dtc-database/
 Disallow: /logs/
+Disallow: /.dtc-logs/
+Disallow: /backups/
+Disallow: /.dtc-backups/
 Disallow: /vendor/
 
-Sitemap: http://localhost:8080/donutstec/sitemap.php
+Sitemap: http://localhost:8080/sitemap.php

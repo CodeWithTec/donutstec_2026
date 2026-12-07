@@ -114,6 +114,15 @@ include __DIR__ . '/includes/admin_header.php';
 
 <a href="<?= BASE_URL ?>/admin/projects.php" class="small text-muted text-decoration-none"><i class="bi bi-arrow-left"></i> All Projects</a>
 
+<?php if ($id && $project): ?>
+  <div class="mt-2">
+    <a href="<?= BASE_URL ?>/admin/messages.php?project=<?= $id ?>" class="btn btn-sm btn-dtc-outline">
+      <i class="bi bi-chat-dots me-1"></i> Message Client About This Project
+    </a>
+  </div>
+<?php endif; ?>
+
+
 <form method="POST" class="mt-3">
   <?= csrf_field() ?>
   <input type="hidden" name="form" value="project">

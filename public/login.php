@@ -40,7 +40,7 @@ if (is_logged_in()) {
           <input class="form-check-input" type="checkbox" id="remember">
           <label class="form-check-label small" for="remember">Remember me</label>
         </div>
-        <a href="<?= BASE_URL ?>/public/forgot-password.php" class="small text-dtc-dodger">Forgot password?</a>
+        <a href="<?= BASE_URL ?>/public/forget-password.php" class="small text-dtc-dodger">Forgot password?</a>
       </div>
       <button type="submit" class="btn btn-dtc-primary w-100 py-2">
         <i class="bi bi-box-arrow-in-right me-1"></i> Sign In

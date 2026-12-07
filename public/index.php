@@ -84,11 +84,17 @@ include __DIR__ . '/../includes/header.php';
     <div class="row g-4">
       <?php foreach ($portfolio as $p): ?>
         <div class="col-md-4">
-          <div class="card card-dtc h-100">
-            <div style="height:180px; background: linear-gradient(135deg,#1E90FF,#0000FF); border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
-              <i class="bi bi-window" style="font-size:4rem; color:rgba(255,255,255,0.8);"></i>
-            </div>
-            <div class="card-body">
+  <div class="card card-dtc h-100">
+    <?php if (!empty($p['image']) && file_exists(UPLOAD_DIR . $p['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($p['image']) ?>"
+           alt="<?= e($p['title']) ?>"
+           style="height:180px; width:100%; object-fit:cover; border-radius:12px 12px 0 0;">
+    <?php else: ?>
+      <div style="height:180px; background: linear-gradient(135deg,#1E90FF,#0000FF); border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
+        <i class="bi bi-window" style="font-size:4rem; color:rgba(255,255,255,0.8);"></i>
+      </div>
+    <?php endif; ?>
+    <div class="card-body">
               <span class="badge badge-dtc-sky mb-2"><?= e($p['category']) ?></span>
               <h5 class="fw-bold text-dtc-night"><?= e($p['title']) ?></h5>
               <p class="text-muted small"><?= e($p['description']) ?></p>
@@ -148,9 +154,15 @@ include __DIR__ . '/../includes/header.php';
     <div class="row g-4">
       <?php foreach ($posts as $post): ?>
         <div class="col-md-4">
-          <div class="card card-dtc h-100">
-            <div style="height:160px; background: linear-gradient(135deg,#82CAFF,#1E90FF); border-radius:12px 12px 0 0;"></div>
-            <div class="card-body">
+  <div class="card card-dtc h-100">
+    <?php if (!empty($post['image']) && file_exists(UPLOAD_DIR . $post['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($post['image']) ?>"
+           alt="<?= e($post['title']) ?>"
+           style="height:160px; width:100%; object-fit:cover; border-radius:12px 12px 0 0;">
+    <?php else: ?>
+      <div style="height:160px; background: linear-gradient(135deg,#82CAFF,#1E90FF); border-radius:12px 12px 0 0;"></div>
+    <?php endif; ?>
+    <div class="card-body">
               <div class="small text-muted mb-2">
                 <i class="bi bi-calendar me-1"></i>
                 <?= date('M d, Y', strtotime($post['published_at'])) ?>

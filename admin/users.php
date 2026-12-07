@@ -55,11 +55,23 @@ include __DIR__ . '/includes/admin_header.php';
           <?php else: foreach ($users as $u):
             $sb = $u['status']==='active' ? 'bg-success' : ($u['status']==='banned' ? 'bg-danger' : 'bg-warning text-dark');
           ?>
-            <tr>
-              <td>
-                <div class="fw-semibold"><?= e($u['full_name']) ?></div>
-                <div class="small text-muted"><?= e($u['phone']) ?></div>
-              </td>
+<tr>
+  <td>
+    <div class="d-flex align-items-center gap-2">
+      <?php if (!empty($u['avatar']) && file_exists(UPLOAD_DIR . $u['avatar'])): ?>
+        <img src="<?= UPLOAD_URL . e($u['avatar']) ?>" alt=""
+             style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+      <?php else: ?>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--dtc-dodger);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;">
+          <?= strtoupper(substr($u['full_name'], 0, 1)) ?>
+        </div>
+      <?php endif; ?>
+      <div>
+        <div class="fw-semibold"><?= e($u['full_name']) ?></div>
+        <div class="small text-muted"><?= e($u['phone']) ?></div>
+      </div>
+    </div>
+  </td>
               <td class="small"><?= e($u['email']) ?></td>
               <td class="small"><?= e($u['company_name'] ?: '—') ?></td>
               <td><span class="badge bg-dtc-dodger"><?= $u['project_count'] ?></span></td>

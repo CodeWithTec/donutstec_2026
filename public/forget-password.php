@@ -1,5 +1,9 @@
+
 <?php
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/password_reset.php';
+$page_title = 'Forgot Password';
+$noindex = true;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,8 +21,10 @@ require_once __DIR__ . '/../includes/functions.php';
     <div class="brand-logo">Donuts<span>Tec</span></div>
     <div class="brand-sub">Reset your password</div>
     <?php display_flashes(); ?>
-    <p class="small text-muted mb-3">Enter the email you registered with, and we'll send you a secure link to reset your password.</p>
-    <form action="<?= BASE_URL ?>/includes/password_reset.php?action=request" method="POST">
+    <p class="small text-muted mb-3">
+      Enter the email you registered with, and we'll send you a secure link to reset your password.
+    </p>
+    <form action="<?= BASE_URL ?>/includes/password_reset.php?action=request" method="POST" novalidate>
       <?= csrf_field() ?>
       <div class="mb-3">
         <label class="form-label">Email address</label>

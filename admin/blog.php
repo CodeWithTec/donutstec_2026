@@ -23,13 +23,20 @@ include __DIR__.'/includes/admin_header.php';
   <div class="card-body p-0">
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
-        <thead class="small text-muted" style="background:#F8F9FC;"><tr><th>Title</th><th>Author</th><th>Status</th><th>Views</th><th>Published</th><th></th></tr></thead>
+<thead class="small text-muted" style="background:#F8F9FC;"><tr><th>Image</th><th>Title</th><th>Author</th><th>Status</th><th>Views</th><th>Published</th><th></th></tr></thead>
         <tbody>
         <?php if (empty($posts)): ?><tr><td colspan="6" class="text-center py-4 text-muted">No posts.</td></tr>
         <?php else: foreach ($posts as $p): $sb=$p['status']==='published'?'bg-success':'bg-secondary'; ?>
           <tr>
-            <td class="small fw-semibold"><?= e($p['title']) ?></td>
-            <td class="small"><?= e($p['author']) ?></td>
+  <td>
+    <?php if (!empty($p['image']) && file_exists(UPLOAD_DIR . $p['image'])): ?>
+      <img src="<?= UPLOAD_URL . e($p['image']) ?>" alt="" style="width:60px; height:40px; object-fit:cover; border-radius:4px;">
+    <?php else: ?>
+      <span class="text-muted small"><i class="bi bi-image"></i> none</span>
+    <?php endif; ?>
+  </td>
+  <td class="small fw-semibold"><?= e($p['title']) ?></td>
+  <td class="small"><?= e($p['author']) ?></td>
             <td><span class="badge <?= $sb ?>"><?= strtoupper($p['status']) ?></span></td>
             <td class="small"><?= (int)$p['views'] ?></td>
             <td class="small text-muted"><?= $p['published_at'] ? date('M d, Y', strtotime($p['published_at'])) : '—' ?></td>

@@ -1,4 +1,10 @@
 <?php
+if (php_sapi_name() !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'functions.php') {
+    http_response_code(403);
+    exit('403 Forbidden');
+}
+
+// ... rest of config
 /**
  * DonutsTecLiberia — Helper Functions
  */

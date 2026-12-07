@@ -22,7 +22,7 @@ notify($ticket['client_id'], 'New reply on your ticket',
     '/client/ticket-detail.php?id=' . $id);
 
 /* Email */
-require_once __DIR__ . '/../../includes/mailer.php';
+require_once __DIR__ . '/../includes/mailer.php';
 $bodyHtml = mail_template(
     'Reply on your ticket #' . $id,
     '<p>' . nl2br(htmlspecialchars($body)) . '</p>',

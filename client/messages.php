@@ -19,11 +19,11 @@ $adminId = (int)$db->query("SELECT id FROM users WHERE role='admin' LIMIT 1")->f
 /* Load messages for the active thread */
 $messages = [];
 if ($activeProject) {
-    $stmt = $db->prepare("SELECT m.*, u.full_name AS sender_name, u.role AS sender_role
-                          FROM messages m JOIN users u ON m.sender_id = u.id
-                          WHERE m.project_id = ? AND (m.sender_id = ? OR m.receiver_id = ?)
-                          ORDER BY m.created_at ASC");
-    $stmt->execute([$activeProject['id'], $me['id'], $me['id']]);
+    $stmt = $db->prepare("SELECT m.*, u.full_name AS sender_name, u.role AS sender_role, u.avatar
+                      FROM messages m JOIN users u ON m.sender_id = u.id
+                      WHERE m.project_id = ? AND (m.sender_id = ? OR m.receiver_id = ?)
+                      ORDER BY m.created_at ASC");
+                      $stmt->execute([$activeProject['id'], $me['id'], $me['id']]);
     $messages = $stmt->fetchAll();
 
     /* Mark messages as read */
@@ -76,9 +76,15 @@ include __DIR__ . '/includes/client_header.php';
     <p class="text-muted small text-center mt-4">No messages yet. Start the conversation!</p>
   <?php else: foreach ($messages as $m): ?>
     <div class="d-flex mb-3 <?= $m['sender_id']==$me['id'] ? 'flex-row-reverse' : '' ?>" data-msg-id="<?= (int)$m['id'] ?>">
-      <div class="me-2 ms-2 avatar-badge" style="background:<?= $m['sender_role']==='admin' ? 'var(--dtc-night)' : 'var(--dtc-dodger)' ?>;">
-        <?= strtoupper(substr($m['sender_name'],0,1)) ?>
-      </div>
+      <?php if (!empty($m['avatar']) && file_exists(UPLOAD_DIR . $m['avatar'])): ?>
+  <img src="<?= UPLOAD_URL . e($m['avatar']) ?>" alt=""
+       class="me-2 ms-2"
+       style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+<?php else: ?>
+  <div class="me-2 ms-2 avatar-badge" style="background:<?= $m['sender_role']==='admin' ? 'var(--dtc-night)' : 'var(--dtc-dodger)' ?>;">
+    <?= strtoupper(substr($m['sender_name'],0,1)) ?>
+  </div>
+<?php endif; ?>
       <div class="p-2 px-3 rounded-3" style="max-width:75%; background:<?= $m['sender_id']==$me['id'] ? 'var(--dtc-dodger)' : '#EEF4FF' ?>; color:<?= $m['sender_id']==$me['id'] ? '#fff' : '#212529' ?>;">
         <div class="small fw-semibold"><?= e($m['sender_name']) ?></div>
         <div style="white-space:pre-wrap;"><?= e($m['body']) ?></div>
